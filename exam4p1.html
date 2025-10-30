@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="اختبار اللغة الإنجليزية - الصف الأول الثانوي - منصة Top التعليمي">
+    <title>اختبار أساسيات اللغة الإنجليزية - الصف الأول الثانوي - منصة Top التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #9B4DCA;
+            --primary-light: #C792EA;
+            --primary-dark: #7B1FA2;
+            --accent-color: #FFD166;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --bg-color: #f9f9f9;
+            --card-bg: white;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --secondary-color: #2d2d2d;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* صفحة الاختبار */
+        .exam-detail-page {
+            padding: 2rem 0;
+        }
+
+        .exam-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+        }
+
+        .exam-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .exam-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exam-info-section, .questions-section, .results-section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .exam-info-section h2, .questions-section h2, .results-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .exam-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exam-detail-item {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .exam-detail-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .exam-instructions {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exam-instructions ul {
+            list-style: none;
+            margin-right: 1.5rem;
+        }
+
+        .exam-instructions ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .exam-instructions ul li i {
+            color: var(--primary-color);
+            margin-left: 0.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .start-exam-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            gap: 0.5rem;
+            margin: 0 auto;
+            border: none;
+            cursor: pointer;
+        }
+
+        .start-exam-btn:hover {
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* قسم الأسئلة */
+        .question-card {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .option {
+            background-color: var(--card-bg);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: var(--primary-light);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(155, 77, 202, 0.1);
+        }
+
+        .option input {
+            margin-left: 0.8rem;
+        }
+
+        .exam-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .exam-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .exam-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .exam-btn.prev {
+            background: #6c757d;
+        }
+
+        .exam-btn.prev:hover {
+            background: #5a6268;
+        }
+
+        .exam-btn.submit {
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
+        }
+
+        .exam-btn.submit:hover {
+            background: linear-gradient(135deg, #F57C00, #FF9800);
+        }
+
+        /* قسم النتائج */
+        .results-section {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0% 75%, #ddd 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-item {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .result-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            gap: 0.5rem;
+        }
+
+        .result-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .result-btn.retry {
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
+        }
+
+        .result-btn.retry:hover {
+            background: linear-gradient(135deg, #F57C00, #FF9800);
+        }
+
+        /* الفوتر الجديد مع أيقونات التواصل الاجتماعي */
+        .social-footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .social-footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .social-footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-footer p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: #ddd;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ألوان أيقونات التواصل الاجتماعي */
+        .social-icon.facebook {
+            background-color: #1877F2;
+        }
+        
+        .social-icon.twitter {
+            background-color: #1DA1F2;
+        }
+        
+        .social-icon.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .social-icon.youtube {
+            background-color: #FF0000;
+        }
+        
+        .social-icon.telegram {
+            background-color: #0088cc;
+        }
+        
+        .social-icon.whatsapp {
+            background-color: #25D366;
+        }
+        
+        .social-icon.tiktok {
+            background-color: #000000;
+        }
+        
+        .social-icon.linkedin {
+            background-color: #0077B5;
+        }
+        
+        .copyright {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* زر تبديل وضع الظلام */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* مؤقت الاختبار */
+        .timer {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                left: 1rem;
+                top: 1rem;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            .exam-details, .result-details {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-controls, .result-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .exam-btn, .result-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .social-icons {
+                gap: 0.8rem;
+            }
+            
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .dark-mode-toggle {
+                bottom: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .timer {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر تبديل وضع الظلام -->
+    <button class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="WhatsApp Image 2025-10-20 at 18.43.03_60a64192.jpg" alt="شعار منصة TOP التعليمي">
+                    منصة<span>TOP</span> التعليمية
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">العودة للرئيسية</a></li>
+                        <li><a href="the4.html">الصف الاول الثانوي</a></li>
+                        <li><a href="english-page.html">مادة اللغة الإنجليزية</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- صفحة تفصيلية للاختبار -->
+    <section class="exam-detail-page">
+        <div class="container">
+            <div class="exam-header">
+                <h1>اختبار أساسيات اللغة الإنجليزية</h1>
+                <p>اختبر مستواك في أساسيات اللغة الإنجليزية للصف الأول الثانوي</p>
+            </div>
+
+            <!-- قسم معلومات الاختبار -->
+            <div class="exam-info-section" id="exam-info">
+                <h2>معلومات الاختبار</h2>
+                <div class="exam-details">
+                    <div class="exam-detail-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>مدة الاختبار</h3>
+                        <p>20 دقيقة</p>
+                    </div>
+                    <div class="exam-detail-item">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>عدد الأسئلة</h3>
+                        <p>12 سؤال</p>
+                    </div>
+                    <div class="exam-detail-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>المستوى</h3>
+                        <p>مبتدئ - متوسط</p>
+                    </div>
+                    <div class="exam-detail-item">
+                        <i class="fas fa-book"></i>
+                        <h3>الوحدة</h3>
+                        <p>أساسيات اللغة</p>
+                    </div>
+                </div>
+
+                <div class="exam-instructions">
+                    <h3>تعليمات الاختبار</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> يتكون الاختبار من 12 سؤالاً متعدد الخيارات.</li>
+                        <li><i class="fas fa-check-circle"></i> مدة الاختبار 20 دقيقة، سيتم إغلاق الاختبار تلقائياً بعد انتهاء الوقت.</li>
+                        <li><i class="fas fa-check-circle"></i> يمكنك التنقل بين الأسئلة باستخدام أزرار التالي والسابق.</li>
+                        <li><i class="fas fa-check-circle"></i> يجب اختيار إجابة واحدة فقط لكل سؤال.</li>
+                        <li><i class="fas fa-check-circle"></i> سيتم عرض النتيجة فور إنهاء الاختبار.</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="start-exam-btn" id="start-exam">
+                        <i class="fas fa-play-circle"></i> ابدأ الاختبار الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم الأسئلة -->
+            <div class="questions-section" id="questions-section" style="display: none;">
+                <h2>أسئلة الاختبار</h2>
+                
+                <!-- مؤقت الاختبار -->
+                <div class="timer" id="timer">20:00</div>
+                
+                <!-- الأسئلة -->
+                <div class="question-card" id="question-1">
+                    <div class="question-header">
+                        <h3>السؤال الأول</h3>
+                        <div class="question-number">1</div>
+                    </div>
+                    <div class="question-text">
+                        <p>اختر الكلمة الصحيحة لإكمال الجملة:</p>
+                        <p>I _____ to school every day.</p>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="selectOption(this, 1)">
+                            <input type="radio" name="q1" id="q1a">
+                            <label for="q1a">go</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 1)">
+                            <input type="radio" name="q1" id="q1b">
+                            <label for="q1b">goes</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 1)">
+                            <input type="radio" name="q1" id="q1c">
+                            <label for="q1c">going</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 1)">
+                            <input type="radio" name="q1" id="q1d">
+                            <label for="q1d">went</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="question-2" style="display: none;">
+                    <div class="question-header">
+                        <h3>السؤال الثاني</h3>
+                        <div class="question-number">2</div>
+                    </div>
+                    <div class="question-text">
+                        <p>اختر الإجابة الصحيحة:</p>
+                        <p>What is the plural of "child"?</p>
+                    </div>
+                    <div class="options-container">
+                        <div class="option" onclick="selectOption(this, 2)">
+                            <input type="radio" name="q2" id="q2a">
+                            <label for="q2a">childs</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 2)">
+                            <input type="radio" name="q2" id="q2b">
+                            <label for="q2b">children</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 2)">
+                            <input type="radio" name="q2" id="q2c">
+                            <label for="q2c">childes</label>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 2)">
+                            <input type="radio" name="q2" id="q2d">
+                            <label for="q2d">childies</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- يمكن إضافة المزيد من الأسئلة هنا -->
+
+                <div class="exam-controls">
+                    <button class="exam-btn prev" id="prev-btn" onclick="prevQuestion()" style="display: none;">
+                        <i class="fas fa-arrow-right"></i> السابق
+                    </button>
+                    <button class="exam-btn next" id="next-btn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="exam-btn submit" id="submit-btn" onclick="submitExam()" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> إنهاء الاختبار
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم النتائج -->
+            <div class="results-section" id="results-section">
+                <h2>نتيجة الاختبار</h2>
+                
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <div class="score-value" id="score-value">75%</div>
+                        <div class="score-text">درجتك</div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-item">
+                        <h3>الإجابات الصحيحة</h3>
+                        <p id="correct-answers">9/12</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>مستواك</h3>
+                        <p id="performance-level">جيد جداً</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>الوقت المستغرق</h3>
+                        <p id="time-taken">15:32</p>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="english-page.html" class="result-btn">
+                        <i class="fas fa-book"></i> العودة للمادة
+                    </a>
+                    <button class="result-btn retry" onclick="retryExam()">
+                        <i class="fas fa-redo"></i> إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر الجديد مع أيقونات التواصل الاجتماعي -->
+    <footer class="social-footer">
+        <div class="container">
+            <div class="social-footer-content">
+                
+                
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1JSicbtV5H/" class="social-icon facebook" aria-label="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                  
+                    <a href="https://www.instagram.com/mohamedelzehzahy?igsh=aWpzbWt5ejJtNHB0" class="social-icon instagram" aria-label="إنستجرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@mr.mohamedelzehzahy?si=vpgdFVJA0yct2xgx" class="social-icon youtube" aria-label="يوتيوب">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                  
+                    <a href="https://wa.me/201096605607" class="social-icon whatsapp" aria-label="واتساب">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    
+                    <a href="http://tiktok.com/@mohamedzakrya51" class="social-icon tiktok" aria-label="تيك توك">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                   
+                </div>
+                
+              
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Dark Mode Functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        // تحقق من تفضيل المستخدم المخزن
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        // تبديل وضع الظلام
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // متغيرات الاختبار
+        let currentQuestion = 1;
+        const totalQuestions = 2; // يمكن زيادة هذا العدد
+        let userAnswers = {};
+        let timerInterval;
+        let timeLeft = 20 * 60; // 20 دقيقة بالثواني
+
+        // بدء الاختبار
+        document.getElementById('start-exam').addEventListener('click', function() {
+            document.getElementById('exam-info').style.display = 'none';
+            document.getElementById('questions-section').style.display = 'block';
+            document.getElementById('question-1').style.display = 'block';
+            document.getElementById('prev-btn').style.display = 'none';
+            
+            if (totalQuestions === 1) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'inline-flex';
+            }
+            
+            // بدء المؤقت
+            startTimer();
+        });
+
+        // بدء المؤقت
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // اختيار إجابة
+        function selectOption(optionElement, questionNumber) {
+            // إزالة التحديد من جميع الخيارات في هذا السؤال
+            const options = optionElement.parentElement.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('input').checked = false;
+            });
+            
+            // تحديد الخيار المختار
+            optionElement.classList.add('selected');
+            optionElement.querySelector('input').checked = true;
+            
+            // حفظ الإجابة
+            userAnswers[questionNumber] = optionElement.querySelector('input').id;
+        }
+
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            document.getElementById(`question-${currentQuestion}`).style.display = 'none';
+            currentQuestion++;
+            document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+            
+            document.getElementById('prev-btn').style.display = 'inline-flex';
+            
+            if (currentQuestion === totalQuestions) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'inline-flex';
+            }
+        }
+
+        // الانتقال للسؤال السابق
+        function prevQuestion() {
+            document.getElementById(`question-${currentQuestion}`).style.display = 'none';
+            currentQuestion--;
+            document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+            
+            document.getElementById('next-btn').style.display = 'inline-flex';
+            document.getElementById('submit-btn').style.display = 'none';
+            
+            if (currentQuestion === 1) {
+                document.getElementById('prev-btn').style.display = 'none';
+            }
+        }
+
+        // إنهاء الاختبار وعرض النتائج
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // حساب النتيجة (هنا يمكن إضافة منطق حساب النتيجة الفعلي)
+            const score = calculateScore();
+            const correctAnswers = Math.round((score / 100) * totalQuestions);
+            
+            // عرض النتائج
+            document.getElementById('questions-section').style.display = 'none';
+            document.getElementById('results-section').style.display = 'block';
+            
+            document.getElementById('score-value').textContent = `${score}%`;
+            document.getElementById('correct-answers').textContent = `${correctAnswers}/${totalQuestions}`;
+            
+            // تحديد مستوى الأداء
+            let performanceLevel = '';
+            if (score >= 90) performanceLevel = 'ممتاز';
+            else if (score >= 80) performanceLevel = 'جيد جداً';
+            else if (score >= 70) performanceLevel = 'جيد';
+            else if (score >= 60) performanceLevel = 'مقبول';
+            else performanceLevel = 'ضعيف';
+            
+            document.getElementById('performance-level').textContent = performanceLevel;
+            
+            // حساب الوقت المستغرق
+            const timeTaken = 20 * 60 - timeLeft;
+            const minutesTaken = Math.floor(timeTaken / 60);
+            const secondsTaken = timeTaken % 60;
+            document.getElementById('time-taken').textContent = 
+                `${minutesTaken.toString().padStart(2, '0')}:${secondsTaken.toString().padStart(2, '0')}`;
+        }
+
+        // إعادة الاختبار
+        function retryExam() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 1;
+            userAnswers = {};
+            timeLeft = 20 * 60;
+            
+            // إعادة تعيين الأسئلة
+            for (let i = 1; i <= totalQuestions; i++) {
+                const options = document.querySelectorAll(`#question-${i} .option`);
+                options.forEach(option => {
+                    option.classList.remove('selected');
+                    option.querySelector('input').checked = false;
+                });
+                
+                if (i > 1) {
+                    document.getElementById(`question-${i}`).style.display = 'none';
+                }
+            }
+            
+            // إعادة تعيين عناصر التحكم
+            document.getElementById('prev-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-flex';
+            document.getElementById('submit-btn').style.display = 'none';
+            
+            // العودة لصفحة معلومات الاختبار
+            document.getElementById('results-section').style.display = 'none';
+            document.getElementById('exam-info').style.display = 'block';
+        }
+
+        // حساب النتيجة (دالة وهمية - يمكن استبدالها بمنطق حقيقي)
+        function calculateScore() {
+            // هذا مثال بسيط لحساب النتيجة
+            // في التطبيق الحقيقي، يمكن مقارنة الإجابات مع الإجابات الصحيحة المخزنة
+            let correctCount = 0;
+            
+            // مثال: نفترض أن الإجابات الصحيحة هي:
+            const correctAnswers = {
+                1: 'q1a', // go
+                2: 'q2b'  // children
+            };
+            
+            // مقارنة إجابات المستخدم مع الإجابات الصحيحة
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    correctCount++;
+                }
+            }
+            
+            return Math.round((correctCount / totalQuestions) * 100);
+        }
+    </script>
+</body>
+</html>

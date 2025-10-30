@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة TOP التعليمي - النظام المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --primary-light: #5dade2;
+            --primary-dark: #2980b9;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #17a2b8;
+            --secondary-color: #ecf0f1;
+            --text-color: #2c3e50;
+            --light-text: #ffffff;
+            --sidebar-bg: #2c3e50;
+            --sidebar-hover: #34495e;
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --background-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            --border-radius: 12px;
+        }
+
+        .theme-dark {
+            --primary-color: #3498db;
+            --primary-light: #5dade2;
+            --primary-dark: #2980b9;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #17a2b8;
+            --secondary-color: #34495e;
+            --text-color: #ecf0f1;
+            --light-text: #ffffff;
+            --sidebar-bg: #1a252f;
+            --sidebar-hover: #2c3e50;
+            --card-bg: #2c3e50;
+            --header-bg: #2c3e50;
+            --background-color: #1a252f;
+            --border-color: #34495e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Enhanced Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: var(--light-text);
+            position: fixed;
+            height: 100vh;
+            transition: var(--transition);
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .menu-section {
+            margin-bottom: 1rem;
+        }
+
+        .menu-section-title {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--light-text);
+            transition: var(--transition);
+            border-right: 3px solid transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--sidebar-hover);
+            border-right-color: var(--accent-color);
+            transform: translateX(-5px);
+        }
+
+        .menu-item i {
+            margin-left: 0.8rem;
+            font-size: 1.1rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .submenu.active {
+            max-height: 500px;
+        }
+
+        .submenu-item {
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            border-right: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .submenu-item:hover, .submenu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-right-color: var(--primary-color);
+        }
+
+        .menu-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-right: auto;
+        }
+
+        /* Enhanced Main Content */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            transition: var(--transition);
+            background: var(--background-color);
+        }
+
+        .top-header {
+            background-color: var(--header-bg);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-action {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-action:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            background: var(--secondary-color);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Enhanced Content Area */
+        .content-area {
+            padding: 1.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        /* Enhanced Dashboard */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 100,0 100,100"/></svg>');
+            background-size: cover;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .action-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Enhanced Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Enhanced Buttons */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #2ecc71);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-color), #c0392b);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        /* Enhanced Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            transform: scale(0.9);
+            animation: modalScaleIn 0.3s ease forwards;
+        }
+
+        @keyframes modalScaleIn {
+            to { transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: var(--secondary-color);
+        }
+
+        /* File Upload Styles */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: var(--secondary-color);
+            transform: scale(1.02);
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--secondary-color);
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .file-preview.active {
+            display: block;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            background: var(--card-bg);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--secondary-color);
+            font-weight: 600;
+            color: var(--text-color);
+            white-space: nowrap;
+        }
+
+        .badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .badge-info {
+            background: var(--info-color);
+            color: white;
+        }
+
+        /* Mobile Dropdown Menu - IMPROVED */
+        .mobile-menu-container {
+            display: none;
+            position: relative;
+        }
+
+        .mobile-menu-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .mobile-menu-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .mobile-dropdown {
+            display: none;
+            position: fixed;
+            top: var(--header-height);
+            right: 0;
+            width: 100%;
+            height: calc(100vh - var(--header-height));
+            background: var(--sidebar-bg);
+            z-index: 1001;
+            overflow-y: auto;
+            padding: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-dropdown.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .mobile-menu-section {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-section:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu-section-title {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .mobile-menu-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1rem;
+            border-right: 3px solid transparent;
+            min-height: 50px;
+        }
+
+        .mobile-menu-item:hover, .mobile-menu-item.active {
+            background-color: var(--sidebar-hover);
+            border-right-color: var(--accent-color);
+        }
+
+        .mobile-menu-item i {
+            margin-left: 0.8rem;
+            font-size: 1.1rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-submenu.active {
+            max-height: 500px;
+        }
+
+        .mobile-submenu-item {
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            display: flex;
+            align-items: center;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            border-right: 3px solid transparent;
+            min-height: 44px;
+        }
+
+        .mobile-submenu-item:hover, .mobile-submenu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-right-color: var(--primary-color);
+        }
+
+        .mobile-menu-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-right: auto;
+        }
+
+        .mobile-close-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-container {
+                display: block;
+            }
+            
+            .content-area {
+                padding: 1rem;
+            }
+            
+            .top-header {
+                padding: 0 1rem;
+            }
+            
+            .header-right {
+                gap: 0.8rem;
+            }
+            
+            .welcome-banner {
+                padding: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 1.2rem;
+            }
+            
+            .user-profile div:last-child {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-left h1 {
+                font-size: 1.2rem;
+            }
+            
+            .content-area {
+                padding: 0.8rem;
+            }
+            
+            .welcome-banner h2 {
+                font-size: 1.3rem;
+            }
+            
+            .action-card {
+                padding: 1.2rem;
+            }
+            
+            .action-card i {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .mobile-menu-button {
+                padding: 0.7rem 1rem;
+                font-size: 0.9rem;
+                min-width: 100px;
+            }
+            
+            .table th,
+            .table td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header-left h1 {
+                font-size: 1rem;
+            }
+            
+            .mobile-menu-button {
+                min-width: 80px;
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .header-action {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .content-area {
+                padding: 0.5rem;
+            }
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-overlay.active {
+                display: block;
+            }
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-right: 4px solid var(--primary-color);
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .notification-success { border-right-color: var(--success-color); }
+        .notification-error { border-right-color: var(--accent-color); }
+        .notification-info { border-right-color: var(--info-color); }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="theme-default">
+    <div class="dashboard-container">
+        <!-- Enhanced Sidebar (Hidden on Mobile) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🏫 منصة TOP التعليمي</h2>
+                <p>نظام الإدارة المتكامل</p>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="menu-section-title">الرئيسية</div>
+                    <div class="menu-item active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>لوحة التحكم</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">إدارة المحتوى التعليمي</div>
+                    
+                    <div class="menu-item has-submenu">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>المرحلة الإعدادية</span>
+                        <i class="fas fa-chevron-down submenu-toggle"></i>
+                    </div>
+                    <div class="submenu" id="middleSchoolSubmenu">
+                        <div class="submenu-item" data-section="grade-1-prep">الصف الأول الإعدادي</div>
+                        <div class="submenu-item" data-section="grade-2-prep">الصف الثاني الإعدادي</div>
+                        <div class="submenu-item" data-section="grade-3-prep">الصف الثالث الإعدادي</div>
+                    </div>
+
+                    <div class="menu-item has-submenu">
+                        <i class="fas fa-university"></i>
+                        <span>المرحلة الثانوية</span>
+                        <i class="fas fa-chevron-down submenu-toggle"></i>
+                    </div>
+                    <div class="submenu" id="highSchoolSubmenu">
+                        <div class="submenu-item" data-section="grade-1-sec">الصف الأول الثانوي</div>
+                        <div class="submenu-item" data-section="grade-2-sec">الصف الثاني الثانوي</div>
+                        <div class="submenu-item" data-section="grade-3-sec">الصف الثالث الثانوي</div>
+                    </div>
+                    
+                    <div class="menu-item" data-section="lessons">
+                        <i class="fas fa-video"></i>
+                        <span>إدارة الدروس</span>
+                        <span class="menu-badge">128</span>
+                    </div>
+                    
+                    <div class="menu-item" data-section="exams">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الاختبارات</span>
+                        <span class="menu-badge">45</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">إدارة المستخدمين</div>
+                    <div class="menu-item" data-section="students">
+                        <i class="fas fa-users"></i>
+                        <span>الطلاب</span>
+                        <span class="menu-badge">2,847</span>
+                    </div>
+                    <div class="menu-item" data-section="teachers">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>المدرسين</span>
+                        <span class="menu-badge">42</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">الإعدادات</div>
+                    <div class="menu-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات العامة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+        <!-- Enhanced Main Content -->
+        <div class="main-content">
+            <!-- Enhanced Header -->
+            <div class="top-header">
+                <div class="header-left">
+                    <div class="mobile-menu-container">
+                        <button class="mobile-menu-button" id="mobileMenuButton">
+                            <i class="fas fa-bars"></i>
+                            القائمة
+                        </button>
+                        <div class="mobile-dropdown" id="mobileDropdown">
+                            <button class="mobile-close-button" id="mobileCloseButton">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <div class="mobile-menu-section">
+                                <div class="mobile-menu-section-title">الرئيسية</div>
+                                <div class="mobile-menu-item active" data-section="dashboard">
+                                    <i class="fas fa-home"></i>
+                                    <span>لوحة التحكم</span>
+                                </div>
+                            </div>
+
+                            <div class="mobile-menu-section">
+                                <div class="mobile-menu-section-title">إدارة المحتوى التعليمي</div>
+                                
+                                <div class="mobile-menu-item has-submenu">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>المرحلة الإعدادية</span>
+                                    <i class="fas fa-chevron-down mobile-submenu-toggle"></i>
+                                </div>
+                                <div class="mobile-submenu" id="mobileMiddleSchoolSubmenu">
+                                    <div class="mobile-submenu-item" data-section="grade-1-prep">الصف الأول الإعدادي</div>
+                                    <div class="mobile-submenu-item" data-section="grade-2-prep">الصف الثاني الإعدادي</div>
+                                    <div class="mobile-submenu-item" data-section="grade-3-prep">الصف الثالث الإعدادي</div>
+                                </div>
+
+                                <div class="mobile-menu-item has-submenu">
+                                    <i class="fas fa-university"></i>
+                                    <span>المرحلة الثانوية</span>
+                                    <i class="fas fa-chevron-down mobile-submenu-toggle"></i>
+                                </div>
+                                <div class="mobile-submenu" id="mobileHighSchoolSubmenu">
+                                    <div class="mobile-submenu-item" data-section="grade-1-sec">الصف الأول الثانوي</div>
+                                    <div class="mobile-submenu-item" data-section="grade-2-sec">الصف الثاني الثانوي</div>
+                                    <div class="mobile-submenu-item" data-section="grade-3-sec">الصف الثالث الثانوي</div>
+                                </div>
+                                
+                                <div class="mobile-menu-item" data-section="lessons">
+                                    <i class="fas fa-video"></i>
+                                    <span>إدارة الدروس</span>
+                                    <span class="mobile-menu-badge">128</span>
+                                </div>
+                                
+                                <div class="mobile-menu-item" data-section="exams">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>الاختبارات</span>
+                                    <span class="mobile-menu-badge">45</span>
+                                </div>
+                            </div>
+
+                            <div class="mobile-menu-section">
+                                <div class="mobile-menu-section-title">إدارة المستخدمين</div>
+                                <div class="mobile-menu-item" data-section="students">
+                                    <i class="fas fa-users"></i>
+                                    <span>الطلاب</span>
+                                    <span class="mobile-menu-badge">2,847</span>
+                                </div>
+                                <div class="mobile-menu-item" data-section="teachers">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>المدرسين</span>
+                                    <span class="mobile-menu-badge">42</span>
+                                </div>
+                            </div>
+
+                            <div class="mobile-menu-section">
+                                <div class="mobile-menu-section-title">الإعدادات</div>
+                                <div class="mobile-menu-item" data-section="settings">
+                                    <i class="fas fa-cog"></i>
+                                    <span>الإعدادات العامة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 id="pageTitle">لوحة التحكم الرئيسية</h1>
+                </div>
+                <div class="header-right">
+                    <button class="header-action" id="fullscreenBtn" title="ملء الشاشة">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="header-action" id="themeToggle" title="تبديل المظهر">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notification-icon" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">8</span>
+                    </div>
+                    <div class="user-profile" id="userMenuBtn">
+                        <div class="user-avatar">م</div>
+                        <div>
+                            <div style="font-weight: 600;">مدير النظام</div>
+                            <div style="font-size: 0.8rem; color: #7f8c8d;">Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <div class="section-content active" id="dashboard">
+                    <div class="welcome-banner">
+                        <h2>🎓 مرحباً بك في منصة TOP التعليمي!</h2>
+                        <p>نظام متكامل لإدارة العملية التعليمية بأحدث التقنيات</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>2,847</h3>
+                            <p>طالب مسجل</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>42</h3>
+                            <p>مدرس نشط</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>128</h3>
+                            <p>درس مرفوع</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>45</h3>
+                            <p>اختبار نشط</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <div class="action-card" onclick="openSection('lessons')">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>إدارة المواد</h3>
+                            <p>إضافة وتحرير المواد الدراسية</p>
+                        </div>
+                        <div class="action-card" onclick="openSection('lessons')">
+                            <i class="fas fa-video"></i>
+                            <h3>رفع الدروس</h3>
+                            <p>إدارة الدروس والفيديوهات</p>
+                        </div>
+                        <div class="action-card" onclick="openSection('students')">
+                            <i class="fas fa-users"></i>
+                            <h3>إدارة الطلاب</h3>
+                            <p>عرض وتعديل بيانات الطلاب</p>
+                        </div>
+                        <div class="action-card" onclick="openSection('teachers')">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h3>إدارة المدرسين</h3>
+                            <p>إضافة وتعديل بيانات المدرسين</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lessons Management Section -->
+                <div class="section-content" id="lessons">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <h2><i class="fas fa-video"></i> إدارة الدروس</h2>
+                        <button class="btn btn-primary" onclick="showUploadLessonModal()">
+                            <i class="fas fa-upload"></i> رفع درس جديد
+                        </button>
+                    </div>
+
+                    <div class="upload-area" id="lessonUploadArea" onclick="document.getElementById('lessonFileInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>اسحب وأفلت الملفات هنا</h3>
+                        <p>أو انقر لاختيار الملفات (MP4, PDF, PPT)</p>
+                        <input type="file" id="lessonFileInput" multiple style="display: none;" accept="video/*,.pdf,.ppt,.pptx,.doc,.docx">
+                    </div>
+
+                    <div class="file-preview" id="filePreview">
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <i class="fas fa-file"></i>
+                            </div>
+                            <div>
+                                <div id="fileName">لم يتم اختيار ملف</div>
+                                <div id="fileSize" style="font-size: 0.8rem; color: #7f8c8d;">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3>الدروس المرفوعة حديثاً</h3>
+                        <div id="recentLessonsList" style="margin-top: 1rem;">
+                            <!-- سيتم عرض الدروس هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Management Section -->
+                <div class="section-content" id="students">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <h2><i class="fas fa-users"></i> إدارة الطلاب</h2>
+                        <button class="btn btn-primary" onclick="showAddStudentModal()">
+                            <i class="fas fa-user-plus"></i> إضافة طالب
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الصف</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable">
+                                <!-- Students data will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teachers Management Section -->
+                <div class="section-content" id="teachers">
+                    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <h2><i class="fas fa-chalkboard-teacher"></i> إدارة المدرسين</h2>
+                        <button class="btn btn-primary" onclick="showAddTeacherModal()">
+                            <i class="fas fa-user-plus"></i> إضافة مدرس
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>التخصص</th>
+                                    <th>الصفوف</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTable">
+                                <!-- Teachers data will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Lesson Modal -->
+    <div class="modal" id="uploadLessonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-upload"></i> رفع درس جديد</h3>
+                <button class="close-modal" onclick="closeModal('uploadLessonModal')">&times;</button>
+            </div>
+            <form id="uploadLessonForm">
+                <div class="form-group">
+                    <label class="form-label">عنوان الدرس</label>
+                    <input type="text" class="form-control" id="lessonTitle" required placeholder="أدخل عنوان الدرس">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الصف الدراسي</label>
+                        <select class="form-control" id="lessonGrade" required onchange="updateSubjects()">
+                            <option value="">اختر الصف الدراسي</option>
+                            <optgroup label="المرحلة الإعدادية">
+                                <option value="1-prep">الصف الأول الإعدادي</option>
+                                <option value="2-prep">الصف الثاني الإعدادي</option>
+                                <option value="3-prep">الصف الثالث الإعدادي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الثانوية">
+                                <option value="1-sec">الصف الأول الثانوي</option>
+                                <option value="2-sec">الصف الثاني الثانوي</option>
+                                <option value="3-sec">الصف الثالث الثانوي</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">المادة الدراسية</label>
+                        <select class="form-control" id="lessonSubject" required>
+                            <option value="">اختر المادة أولاً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رفع الملف</label>
+                    <input type="file" class="form-control" id="lessonFile" required 
+                           accept="video/*,.pdf,.ppt,.pptx,.doc,.docx,.mp4,.avi,.mov">
+                    <small style="color: #7f8c8d; display: block; margin-top: 0.5rem;">
+                        الأنواع المسموحة: فيديو (MP4, AVI, MOV) - مستندات (PDF, PPT, DOC) - الحد الأقصى 500MB
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">وصف الدرس</label>
+                    <textarea class="form-control" id="lessonDescription" rows="3" placeholder="أدخل وصفاً للدرس..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-upload"></i> رفع الدرس
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> إضافة طالب جديد</h3>
+                <button class="close-modal" onclick="closeModal('addStudentModal')">&times;</button>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول</label>
+                        <input type="text" class="form-control" id="studentFirstName" required placeholder="الاسم الأول">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأخير</label>
+                        <input type="text" class="form-control" id="studentLastName" required placeholder="الاسم الأخير">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="studentEmail" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الصف الدراسي</label>
+                        <select class="form-control" id="studentGrade" required>
+                            <option value="">اختر الصف الدراسي</option>
+                            <optgroup label="المرحلة الإعدادية">
+                                <option value="1-prep">الصف الأول الإعدادي</option>
+                                <option value="2-prep">الصف الثاني الإعدادي</option>
+                                <option value="3-prep">الصف الثالث الإعدادي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الثانوية">
+                                <option value="1-sec">الصف الأول الثانوي</option>
+                                <option value="2-sec">الصف الثاني الثانوي</option>
+                                <option value="3-sec">الصف الثالث الثانوي</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الجنس</label>
+                        <select class="form-control" id="studentGender" required>
+                            <option value="">اختر الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">تاريخ الميلاد</label>
+                    <input type="date" class="form-control" id="studentBirthDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="studentPhone" placeholder="+20 123 456 7890">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">العنوان</label>
+                    <textarea class="form-control" id="studentAddress" rows="2" placeholder="أدخل العنوان..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> حفظ الطالب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div class="modal" id="addTeacherModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-chalkboard-teacher"></i> إضافة مدرس جديد</h3>
+                <button class="close-modal" onclick="closeModal('addTeacherModal')">&times;</button>
+            </div>
+            <form id="addTeacherForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول</label>
+                        <input type="text" class="form-control" id="teacherFirstName" required placeholder="الاسم الأول">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأخير</label>
+                        <input type="text" class="form-control" id="teacherLastName" required placeholder="الاسم الأخير">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="teacherEmail" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">التخصص</label>
+                    <select class="form-control" id="teacherSpecialization" required>
+                        <option value="">اختر التخصص</option>
+                        <option value="math">الرياضيات</option>
+                        <option value="science">العلوم</option>
+                        <option value="arabic">اللغة العربية</option>
+                        <option value="english">اللغة الإنجليزية</option>
+                        <option value="history">التاريخ</option>
+                        <option value="geography">الجغرافيا</option>
+                        <option value="physics">الفيزياء</option>
+                        <option value="chemistry">الكيمياء</option>
+                        <option value="biology">الأحياء</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الصفوف التي يدرسها</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="1-prep"> الصف الأول الإعدادي
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="2-prep"> الصف الثاني الإعدادي
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="3-prep"> الصف الثالث الإعدادي
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="1-sec"> الصف الأول الثانوي
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="2-sec"> الصف الثاني الثانوي
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" value="3-sec"> الصف الثالث الثانوي
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-control" id="teacherPhone" placeholder="+20 123 456 7890">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الخبرة (بالسنوات)</label>
+                    <input type="number" class="form-control" id="teacherExperience" min="0" max="50" placeholder="عدد سنوات الخبرة">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea class="form-control" id="teacherNotes" rows="2" placeholder="ملاحظات إضافية..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> حفظ المدرس
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Sample Data
+        const sampleData = {
+            teachers: [
+                { 
+                    id: 1, 
+                    firstName: "خالد", 
+                    lastName: "الألفي", 
+                    email: "khaled@top.edu", 
+                    specialization: "geography", 
+                    grades: ["1-sec", "2-sec", "3-sec"], 
+                    phone: "+20 100 123 4567",
+                    experience: 15,
+                    status: "نشط"
+                },
+                { 
+                    id: 2, 
+                    firstName: "محمد", 
+                    lastName: "الزهظاوي", 
+                    email: "mohamed@top.edu", 
+                    specialization: "english", 
+                    grades: ["1-prep", "2-prep", "3-prep", "1-sec", "2-sec", "3-sec"],
+                    phone: "+20 101 234 5678",
+                    experience: 10,
+                    status: "نشط"
+                }
+            ],
+            
+            subjects: {
+                "1-prep": [
+                    { id: 1, name: "اللغة العربية", teacher: "علي حسن" },
+                    { id: 2, name: "الرياضيات", teacher: "أحمد محمد" },
+                    { id: 3, name: "العلوم", teacher: "مريم عبدالله" },
+                    { id: 4, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" }
+                ],
+                "2-prep": [
+                    { id: 5, name: "اللغة العربية", teacher: "علي حسن" },
+                    { id: 6, name: "الرياضيات", teacher: "أحمد محمد" },
+                    { id: 7, name: "العلوم", teacher: "مريم عبدالله" },
+                    { id: 8, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" }
+                ],
+                "3-prep": [
+                    { id: 9, name: "اللغة العربية", teacher: "علي حسن" },
+                    { id: 10, name: "الرياضيات", teacher: "أحمد محمد" },
+                    { id: 11, name: "العلوم", teacher: "مريم عبدالله" },
+                    { id: 12, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" }
+                ],
+                "1-sec": [
+                    { id: 13, name: "الجغرافيا", teacher: "خالد الألفي" },
+                    { id: 14, name: "التاريخ", teacher: "خالد الألفي" },
+                    { id: 15, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" },
+                    { id: 16, name: "الرياضيات", teacher: "أحمد محمد" }
+                ],
+                "2-sec": [
+                    { id: 17, name: "الجغرافيا", teacher: "خالد الألفي" },
+                    { id: 18, name: "التاريخ", teacher: "خالد الألفي" },
+                    { id: 19, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" }
+                ],
+                "3-sec": [
+                    { id: 20, name: "الجغرافيا", teacher: "خالد الألفي" },
+                    { id: 21, name: "التاريخ", teacher: "خالد الألفي" },
+                    { id: 22, name: "اللغة الإنجليزية", teacher: "محمد الزهظاوي" }
+                ]
+            },
+
+            students: [
+                { 
+                    id: 1, 
+                    firstName: "محمد", 
+                    lastName: "أحمد", 
+                    email: "mohamed@example.com", 
+                    grade: "1-prep", 
+                    gender: "male",
+                    birthDate: "2008-05-15",
+                    phone: "+20 111 222 3333",
+                    address: "القاهرة - مصر",
+                    status: "نشط" 
+                },
+                { 
+                    id: 2, 
+                    firstName: "أحمد", 
+                    lastName: "محمود", 
+                    email: "ahmed@example.com", 
+                    grade: "1-prep", 
+                    gender: "male",
+                    birthDate: "2008-08-20",
+                    phone: "+20 112 233 4444",
+                    address: "الإسكندرية - مصر",
+                    status: "نشط" 
+                }
+            ],
+
+            lessons: [
+                { 
+                    id: 1, 
+                    title: "الدرس الأول - الجغرافيا الطبيعية", 
+                    subject: "الجغرافيا", 
+                    grade: "1-sec", 
+                    uploadDate: "2024-01-15", 
+                    views: 150, 
+                    type: "video",
+                    fileSize: "125 MB",
+                    teacher: "خالد الألفي"
+                }
+            ]
+        };
+
+        // Enhanced Platform Manager
+        class EnhancedPlatformManager {
+            constructor() {
+                this.currentSection = 'dashboard';
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.loadDashboardData();
+                this.loadStudents();
+                this.loadTeachers();
+                this.loadRecentLessons();
+                this.setupFileUpload();
+            }
+
+            setupEventListeners() {
+                // Mobile menu toggle
+                document.getElementById('mobileMenuButton').addEventListener('click', () => {
+                    this.toggleMobileMenu();
+                });
+
+                // Mobile close button
+                document.getElementById('mobileCloseButton').addEventListener('click', () => {
+                    this.closeMobileMenu();
+                });
+
+                // Mobile menu overlay click
+                document.getElementById('mobileMenuOverlay').addEventListener('click', () => {
+                    this.closeMobileMenu();
+                });
+
+                // Mobile submenu toggle
+                document.querySelectorAll('.mobile-menu-item.has-submenu').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const submenu = item.nextElementSibling;
+                        submenu.classList.toggle('active');
+                        const icon = item.querySelector('.mobile-submenu-toggle');
+                        icon.classList.toggle('fa-chevron-down');
+                        icon.classList.toggle('fa-chevron-up');
+                    });
+                });
+
+                // Mobile menu items
+                document.querySelectorAll('.mobile-menu-item').forEach(item => {
+                    if (!item.classList.contains('has-submenu')) {
+                        item.addEventListener('click', () => {
+                            const section = item.dataset.section;
+                            this.openSection(section);
+                            this.closeMobileMenu();
+                        });
+                    }
+                });
+
+                // Mobile submenu items
+                document.querySelectorAll('.mobile-submenu-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const section = item.dataset.section;
+                        this.openSection(section);
+                        this.closeMobileMenu();
+                    });
+                });
+
+                // Theme toggle
+                document.getElementById('themeToggle').addEventListener('click', this.toggleTheme);
+
+                // Menu items (for desktop)
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    if (!item.classList.contains('has-submenu')) {
+                        item.addEventListener('click', () => {
+                            const section = item.dataset.section;
+                            this.openSection(section);
+                        });
+                    }
+                });
+
+                // Submenu toggle (for desktop)
+                document.querySelectorAll('.has-submenu').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        const submenu = item.nextElementSibling;
+                        submenu.classList.toggle('active');
+                        const icon = item.querySelector('.submenu-toggle');
+                        icon.classList.toggle('fa-chevron-down');
+                        icon.classList.toggle('fa-chevron-up');
+                    });
+                });
+
+                // Submenu items (for desktop)
+                document.querySelectorAll('.submenu-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const section = item.dataset.section;
+                        this.openSection(section);
+                    });
+                });
+
+                // Fullscreen toggle
+                document.getElementById('fullscreenBtn').addEventListener('click', this.toggleFullscreen);
+
+                // Forms
+                document.getElementById('uploadLessonForm').addEventListener('submit', this.handleUploadLesson.bind(this));
+                document.getElementById('addStudentForm').addEventListener('submit', this.handleAddStudent.bind(this));
+                document.getElementById('addTeacherForm').addEventListener('submit', this.handleAddTeacher.bind(this));
+
+                // File input change
+                document.getElementById('lessonFileInput').addEventListener('change', this.handleFileSelect.bind(this));
+                document.getElementById('lessonFile').addEventListener('change', this.handleLessonFileSelect.bind(this));
+
+                // Close mobile menu on escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeMobileMenu();
+                    }
+                });
+            }
+
+            toggleMobileMenu() {
+                const dropdown = document.getElementById('mobileDropdown');
+                const overlay = document.getElementById('mobileMenuOverlay');
+                
+                if (dropdown.classList.contains('active')) {
+                    this.closeMobileMenu();
+                } else {
+                    dropdown.classList.add('active');
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            closeMobileMenu() {
+                const dropdown = document.getElementById('mobileDropdown');
+                const overlay = document.getElementById('mobileMenuOverlay');
+                
+                dropdown.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Close all submenus
+                document.querySelectorAll('.mobile-submenu').forEach(submenu => {
+                    submenu.classList.remove('active');
+                });
+                
+                // Reset all submenu icons
+                document.querySelectorAll('.mobile-submenu-toggle').forEach(icon => {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                });
+            }
+
+            toggleTheme() {
+                document.body.classList.toggle('theme-dark');
+                const icon = document.querySelector('#themeToggle i');
+                icon.classList.toggle('fa-moon');
+                icon.classList.toggle('fa-sun');
+                
+                // Save theme preference
+                localStorage.setItem('theme', document.body.classList.contains('theme-dark') ? 'dark' : 'light');
+            }
+
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => {
+                        console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                    });
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    }
+                }
+            }
+
+            openSection(section) {
+                // Hide all sections
+                document.querySelectorAll('.section-content').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+
+                // Remove active class from all menu items
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Remove active class from all mobile menu items
+                document.querySelectorAll('.mobile-menu-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Show selected section
+                const targetSection = document.getElementById(section);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                } else {
+                    document.getElementById('dashboard').classList.add('active');
+                }
+
+                // Update page title
+                this.updatePageTitle(section);
+            }
+
+            updatePageTitle(section) {
+                const pageTitle = document.getElementById('pageTitle');
+                const titles = {
+                    'dashboard': 'لوحة التحكم الرئيسية',
+                    'lessons': 'إدارة الدروس',
+                    'students': 'إدارة الطلاب',
+                    'teachers': 'إدارة المدرسين',
+                    'exams': 'الاختبارات'
+                };
+                
+                pageTitle.textContent = titles[section] || 'لوحة التحكم';
+            }
+
+            loadDashboardData() {
+                // Update stats
+                const stats = [
+                    sampleData.students.length,
+                    sampleData.teachers.length,
+                    sampleData.lessons.length,
+                    45 // اختبارات
+                ];
+
+                document.querySelectorAll('.stat-card h3').forEach((stat, index) => {
+                    this.animateValue(stat, 0, stats[index], 1000);
+                });
+            }
+
+            animateValue(element, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    element.textContent = Math.floor(progress * (end - start) + start);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            loadStudents() {
+                const table = document.getElementById('studentsTable');
+                table.innerHTML = sampleData.students.map(student => `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--primary-light)); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem;">
+                                    ${student.firstName[0]}
+                                </div>
+                                ${student.firstName} ${student.lastName}
+                            </div>
+                        </td>
+                        <td>${student.email}</td>
+                        <td>${this.getGradeName(student.grade)}</td>
+                        <td>
+                            <span class="badge ${student.status === 'نشط' ? 'badge-success' : 'badge-danger'}">
+                                ${student.status}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="platform.editStudent(${student.id})" style="padding: 0.4rem 0.8rem;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="platform.deleteStudent(${student.id})" style="padding: 0.4rem 0.8rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            loadTeachers() {
+                const table = document.getElementById('teachersTable');
+                table.innerHTML = sampleData.teachers.map(teacher => `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--primary-light)); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem;">
+                                    ${teacher.firstName[0]}
+                                </div>
+                                ${teacher.firstName} ${teacher.lastName}
+                            </div>
+                        </td>
+                        <td>${teacher.email}</td>
+                        <td>${this.getSpecializationName(teacher.specialization)}</td>
+                        <td>
+                            ${teacher.grades.map(grade => this.getGradeName(grade)).join('، ')}
+                        </td>
+                        <td>
+                            <span class="badge ${teacher.status === 'نشط' ? 'badge-success' : 'badge-danger'}">
+                                ${teacher.status}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="platform.editTeacher(${teacher.id})" style="padding: 0.4rem 0.8rem;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="platform.deleteTeacher(${teacher.id})" style="padding: 0.4rem 0.8rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            loadRecentLessons() {
+                const container = document.getElementById('recentLessonsList');
+                container.innerHTML = sampleData.lessons.map(lesson => `
+                    <div style="background: var(--card-bg); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1rem; border: 1px solid var(--border-color);">
+                        <div style="display: flex; justify-content: between; align-items: start;">
+                            <div>
+                                <h4 style="margin: 0 0 0.5rem 0;">${lesson.title}</h4>
+                                <p style="margin: 0; color: #7f8c8d; font-size: 0.9rem;">
+                                    ${this.getGradeName(lesson.grade)} - ${lesson.subject} - ${lesson.teacher}
+                                </p>
+                                <p style="margin: 0.5rem 0 0 0; font-size: 0.8rem; color: #7f8c8d;">
+                                    <i class="fas fa-calendar"></i> ${lesson.uploadDate} | 
+                                    <i class="fas fa-eye"></i> ${lesson.views} مشاهدة |
+                                    <i class="fas fa-file"></i> ${lesson.fileSize}
+                                </p>
+                            </div>
+                            <div>
+                                <span class="badge badge-info">${lesson.type === 'video' ? 'فيديو' : 'ملف'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            getGradeName(gradeCode) {
+                const grades = {
+                    '1-prep': 'الصف الأول الإعدادي',
+                    '2-prep': 'الصف الثاني الإعدادي',
+                    '3-prep': 'الصف الثالث الإعدادي',
+                    '1-sec': 'الصف الأول الثانوي',
+                    '2-sec': 'الصف الثاني الثانوي',
+                    '3-sec': 'الصف الثالث الثانوي'
+                };
+                return grades[gradeCode] || gradeCode;
+            }
+
+            getSpecializationName(specialization) {
+                const specializations = {
+                    'math': 'الرياضيات',
+                    'science': 'العلوم',
+                    'arabic': 'اللغة العربية',
+                    'english': 'اللغة الإنجليزية',
+                    'history': 'التاريخ',
+                    'geography': 'الجغرافيا',
+                    'physics': 'الفيزياء',
+                    'chemistry': 'الكيمياء',
+                    'biology': 'الأحياء'
+                };
+                return specializations[specialization] || specialization;
+            }
+
+            setupFileUpload() {
+                const uploadArea = document.getElementById('lessonUploadArea');
+                
+                ['dragover', 'dragenter'].forEach(event => {
+                    uploadArea.addEventListener(event, (e) => {
+                        e.preventDefault();
+                        uploadArea.classList.add('dragover');
+                    });
+                });
+
+                ['dragleave', 'dragend', 'drop'].forEach(event => {
+                    uploadArea.addEventListener(event, (e) => {
+                        e.preventDefault();
+                        uploadArea.classList.remove('dragover');
+                    });
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    const files = e.dataTransfer.files;
+                    this.handleFileUpload(files);
+                });
+            }
+
+            handleFileSelect(e) {
+                const files = e.target.files;
+                this.handleFileUpload(files);
+            }
+
+            handleLessonFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    this.showFilePreview(file);
+                }
+            }
+
+            handleFileUpload(files) {
+                if (files.length > 0) {
+                    this.showNotification(`تم اختيار ${files.length} ملف للرفع`, 'info');
+                    this.showUploadLessonModal();
+                    
+                    // عرض معاينة الملف الأول
+                    this.showFilePreview(files[0]);
+                }
+            }
+
+            showFilePreview(file) {
+                const preview = document.getElementById('filePreview');
+                const fileName = document.getElementById('fileName');
+                const fileSize = document.getElementById('fileSize');
+
+                fileName.textContent = file.name;
+                fileSize.textContent = this.formatFileSize(file.size);
+                preview.classList.add('active');
+
+                // تحديث أيقونة الملف حسب النوع
+                const fileIcon = preview.querySelector('.file-icon i');
+                if (file.type.includes('video')) {
+                    fileIcon.className = 'fas fa-video';
+                } else if (file.type.includes('pdf')) {
+                    fileIcon.className = 'fas fa-file-pdf';
+                } else if (file.type.includes('presentation')) {
+                    fileIcon.className = 'fas fa-file-powerpoint';
+                } else if (file.type.includes('word')) {
+                    fileIcon.className = 'fas fa-file-word';
+                } else {
+                    fileIcon.className = 'fas fa-file';
+                }
+            }
+
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            handleUploadLesson(e) {
+                e.preventDefault();
+                const formData = {
+                    title: document.getElementById('lessonTitle').value,
+                    grade: document.getElementById('lessonGrade').value,
+                    subject: document.getElementById('lessonSubject').value,
+                    description: document.getElementById('lessonDescription').value
+                };
+
+                if (!formData.title || !formData.grade || !formData.subject) {
+                    this.showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+
+                const fileInput = document.getElementById('lessonFile');
+                if (!fileInput.files[0]) {
+                    this.showNotification('يرجى اختيار ملف للرفع', 'error');
+                    return;
+                }
+
+                this.showNotification('جاري رفع الدرس...', 'info');
+                
+                setTimeout(() => {
+                    const file = fileInput.files[0];
+                    const newLesson = {
+                        id: Date.now(),
+                        title: formData.title,
+                        subject: document.getElementById('lessonSubject').options[document.getElementById('lessonSubject').selectedIndex].text,
+                        grade: formData.grade,
+                        uploadDate: new Date().toISOString().split('T')[0],
+                        views: 0,
+                        type: file.type.includes('video') ? 'video' : 'file',
+                        fileSize: this.formatFileSize(file.size),
+                        teacher: 'المدرس'
+                    };
+
+                    sampleData.lessons.unshift(newLesson);
+                    
+                    this.loadRecentLessons();
+                    this.closeModal('uploadLessonModal');
+                    this.showNotification('تم رفع الدرس بنجاح!', 'success');
+                    
+                    // Reset form
+                    document.getElementById('uploadLessonForm').reset();
+                    document.getElementById('filePreview').classList.remove('active');
+                }, 2000);
+            }
+
+            handleAddStudent(e) {
+                e.preventDefault();
+                const formData = {
+                    firstName: document.getElementById('studentFirstName').value,
+                    lastName: document.getElementById('studentLastName').value,
+                    email: document.getElementById('studentEmail').value,
+                    grade: document.getElementById('studentGrade').value,
+                    gender: document.getElementById('studentGender').value,
+                    birthDate: document.getElementById('studentBirthDate').value,
+                    phone: document.getElementById('studentPhone').value,
+                    address: document.getElementById('studentAddress').value
+                };
+
+                if (!formData.firstName || !formData.lastName || !formData.email || !formData.grade || !formData.gender || !formData.birthDate) {
+                    this.showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+
+                this.showNotification('جاري إضافة الطالب...', 'info');
+                
+                setTimeout(() => {
+                    const newStudent = {
+                        id: Date.now(),
+                        ...formData,
+                        status: 'نشط'
+                    };
+
+                    sampleData.students.push(newStudent);
+                    
+                    this.loadStudents();
+                    this.closeModal('addStudentModal');
+                    this.showNotification('تم إضافة الطالب بنجاح!', 'success');
+                    
+                    // Reset form
+                    document.getElementById('addStudentForm').reset();
+                }, 1500);
+            }
+
+            handleAddTeacher(e) {
+                e.preventDefault();
+                const formData = {
+                    firstName: document.getElementById('teacherFirstName').value,
+                    lastName: document.getElementById('teacherLastName').value,
+                    email: document.getElementById('teacherEmail').value,
+                    specialization: document.getElementById('teacherSpecialization').value,
+                    phone: document.getElementById('teacherPhone').value,
+                    experience: document.getElementById('teacherExperience').value,
+                    notes: document.getElementById('teacherNotes').value
+                };
+
+                // Get selected grades
+                const gradeCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+                const grades = Array.from(gradeCheckboxes).map(cb => cb.value);
+
+                if (!formData.firstName || !formData.lastName || !formData.email || !formData.specialization || grades.length === 0) {
+                    this.showNotification('يرجى ملء جميع الحقول المطلوبة', 'error');
+                    return;
+                }
+
+                this.showNotification('جاري إضافة المدرس...', 'info');
+                
+                setTimeout(() => {
+                    const newTeacher = {
+                        id: Date.now(),
+                        ...formData,
+                        grades: grades,
+                        status: 'نشط'
+                    };
+
+                    sampleData.teachers.push(newTeacher);
+                    
+                    this.loadTeachers();
+                    this.closeModal('addTeacherModal');
+                    this.showNotification('تم إضافة المدرس بنجاح!', 'success');
+                    
+                    // Reset form
+                    document.getElementById('addTeacherForm').reset();
+                }, 1500);
+            }
+
+            editStudent(studentId) {
+                const student = sampleData.students.find(s => s.id === studentId);
+                this.showNotification(`فتح تعديل بيانات: ${student.firstName} ${student.lastName}`, 'info');
+            }
+
+            deleteStudent(studentId) {
+                if (confirm('هل أنت متأكد من حذف هذا الطالب؟')) {
+                    sampleData.students = sampleData.students.filter(s => s.id !== studentId);
+                    this.loadStudents();
+                    this.showNotification('تم حذف الطالب بنجاح', 'success');
+                }
+            }
+
+            editTeacher(teacherId) {
+                const teacher = sampleData.teachers.find(t => t.id === teacherId);
+                this.showNotification(`فتح تعديل بيانات: ${teacher.firstName} ${teacher.lastName}`, 'info');
+            }
+
+            deleteTeacher(teacherId) {
+                if (confirm('هل أنت متأكد من حذف هذا المدرس؟')) {
+                    sampleData.teachers = sampleData.teachers.filter(t => t.id !== teacherId);
+                    this.loadTeachers();
+                    this.showNotification('تم حذف المدرس بنجاح', 'success');
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                // Remove existing notifications
+                document.querySelectorAll('.notification').forEach(notif => notif.remove());
+
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'}-circle"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease forwards';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            }
+        }
+
+        // Global functions
+        function openSection(section) {
+            platform.openSection(section);
+        }
+
+        function showUploadLessonModal() {
+            document.getElementById('uploadLessonModal').classList.add('active');
+        }
+
+        function showAddStudentModal() {
+            document.getElementById('addStudentModal').classList.add('active');
+        }
+
+        function showAddTeacherModal() {
+            document.getElementById('addTeacherModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            platform.closeModal(modalId);
+        }
+
+        function updateSubjects() {
+            const gradeSelect = document.getElementById('lessonGrade');
+            const subjectSelect = document.getElementById('lessonSubject');
+            const selectedGrade = gradeSelect.value;
+
+            subjectSelect.innerHTML = '<option value="">اختر المادة أولاً</option>';
+            
+            if (selectedGrade && sampleData.subjects[selectedGrade]) {
+                sampleData.subjects[selectedGrade].forEach(subject => {
+                    const option = document.createElement('option');
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+                    subjectSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Initialize the platform
+        let platform;
+        document.addEventListener('DOMContentLoaded', () => {
+            platform = new EnhancedPlatformManager();
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('theme-dark');
+                document.querySelector('#themeToggle i').classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+
+        // Close mobile dropdown when clicking outside
+        document.addEventListener('click', (event) => {
+            const mobileDropdown = document.getElementById('mobileDropdown');
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            
+            if (mobileDropdown.classList.contains('active') && 
+                !mobileDropdown.contains(event.target) && 
+                !mobileMenuButton.contains(event.target)) {
+                platform.closeMobileMenu();
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Close mobile dropdown on larger screens
+            if (window.innerWidth > 768) {
+                platform.closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

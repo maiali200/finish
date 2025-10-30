@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الرياضيات - الصف الأول الثانوي - منصة Top التعليمي">
+    <title>الرياضيات - الصف الأول الثانوي - منصة Top التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #6a1b9a; /* اللون النبيتي الأساسي */
+            --primary-light: #9c4dcc;
+            --primary-dark: #4a148c;
+            --accent-color: #ffd54f; /* اللون الأصفر الذهبي */
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --bg-color: #f9f9f9;
+            --card-bg: white;
+        }
+
+        /* متغيرات وضع الظلام - نفس متغيرات صفحة الصف */
+        [data-theme="dark"] {
+            --primary-color: #8e24aa;
+            --primary-light: #ab47bc;
+            --primary-dark: #6a1b9a;
+            --accent-color: #ffd54f;
+            --secondary-color: #2d2d2d;
+            --text-color: #f5f5f5;
+            --light-text: #f5f5f5;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+        }
+
+        [data-theme="dark"] body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        [data-theme="dark"] .subject-card,
+        [data-theme="dark"] .resource-card,
+        [data-theme="dark"] .plan-list li,
+        [data-theme="dark"] .unit-card,
+        [data-theme="dark"] .exam-card,
+        [data-theme="dark"] .teacher-section,
+        [data-theme="dark"] .content-section,
+        [data-theme="dark"] .resources-section,
+        [data-theme="dark"] .exams-section,
+        [data-theme="dark"] .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-color: #444;
+        }
+
+        [data-theme="dark"] .subject-info p,
+        [data-theme="dark"] .resource-info p,
+        [data-theme="dark"] .plan-list li,
+        [data-theme="dark"] .teacher-details p,
+        [data-theme="dark"] .unit-card p,
+        [data-theme="dark"] .exam-card p {
+            color: #ddd;
+        }
+
+        [data-theme="dark"] .breadcrumb {
+            background-color: var(--card-bg);
+        }
+
+        [data-theme="dark"] .breadcrumb span {
+            color: #aaa;
+        }
+
+        [data-theme="dark"] .study-plan {
+            background-color: #252525;
+        }
+
+        [data-theme="dark"] .plan-list li:hover {
+            background-color: rgba(106, 27, 154, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* صفحة المادة */
+        .subject-detail-page {
+            padding: 2rem 0;
+            flex: 1;
+        }
+
+        .subject-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+        }
+
+        .subject-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .teacher-section, .content-section, .resources-section, .exams-section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .teacher-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .teacher-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+        }
+
+        .teacher-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .content-section h2, .resources-section h2, .exams-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .unit-card {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .unit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .unit-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .unit-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .unit-card ul li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .unit-card ul li i {
+            color: var(--primary-color);
+            margin-left: 0.5rem;
+        }
+
+        .unit-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+        }
+
+        .subscribe-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            gap: 0.5rem;
+        }
+
+        .subscribe-button:hover {
+            background-color: #ffc107;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .subscribe-button.unit {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+        }
+
+        .subscribe-button.unit:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            filter: brightness(1.1);
+        }
+
+        .subscribe-button.all {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+        }
+
+        .subscribe-button.all:hover {
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .resources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-item {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .resource-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .resource-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .resource-button:hover {
+            background-color: #ffc107;
+            transform: translateY(-3px);
+        }
+
+        /* قسم الاختبارات */
+        .exams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exam-card {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            border-left: 4px solid #FF9800;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .exam-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .exam-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .exam-info span {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .exam-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+        }
+
+        .exam-button {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            gap: 0.5rem;
+        }
+
+        .exam-button:hover {
+            background: linear-gradient(135deg, #F57C00, #FF9800);
+            transform: translateY(-3px);
+        }
+
+        .exam-button.locked {
+            background: linear-gradient(135deg, #9E9E9E, #BDBDBD);
+            cursor: not-allowed;
+        }
+
+        .exam-button.locked:hover {
+            transform: none;
+            background: linear-gradient(135deg, #9E9E9E, #BDBDBD);
+        }
+
+        .locked-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #F44336;
+        }
+
+        /* Modal للاشتراك */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .price-large {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin: 1.5rem 0;
+        }
+
+        .subscribe-large {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .subscribe-large:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.4rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ألوان أيقونات التواصل الاجتماعي */
+        .social-icon.facebook {
+            background-color: #1877F2;
+        }
+
+        .social-icon.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .social-icon.tiktok {
+            background-color: #000000;
+        }
+
+        .social-icon.whatsapp {
+            background-color: #25D366;
+        }
+
+        .social-icon.phone {
+            background-color: #34B7F1;
+        }
+
+        /* زر تبديل وضع الظلام */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: none;
+            font-size: 1.5rem;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                left: 1rem;
+                top: 1rem;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            .teacher-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .units-grid, .resources-list, .exams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .unit-actions, .exam-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .subscribe-button, .exam-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-social {
+                gap: 1rem;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .dark-mode-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                left: 20px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-social {
+                gap: 0.7rem;
+            }
+
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .dark-mode-toggle {
+                width: 45px;
+                height: 45px;
+                bottom: 15px;
+                left: 15px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر تبديل وضع الظلام -->
+    <button class="dark-mode-toggle" id="darkModeToggle" title="تبديل وضع الظلام">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="WhatsApp Image 2025-10-20 at 18.43.03_60a64192.jpg" alt="شعار منصة TOP التعليمي">
+                    منصة<span>TOP</span> التعليمية
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">العودة للرئيسية</a></li>
+                        <li><a href="the4.html">الصف الاول الثانوي</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- صفحة تفصيلية لمادة الرياضيات للصف الأول الثانوي -->
+    <section class="subject-detail-page">
+        <div class="container">
+            <div class="subject-header">
+                <h1>الرياضيات - الصف الأول الثانوي</h1>
+                <p>بناء أساس متين في الرياضيات مع فهم المفاهيم الأساسية وتطبيقاتها في الحياة اليومية</p>
+            </div>
+
+            <div class="teacher-section">
+                <h2>مدرس المادة</h2>
+                <div class="teacher-card">
+                    <img src="kady.jpg" alt="المدرس" class="teacher-avatar-large">
+                    <div class="teacher-details">
+                        <h3>الأستاذ كريم القاضي</h3>
+                        <p>مدرس رياضيات متخصص في المرحلة الثانوية - خبرة 12 سنة في تدريس الرياضيات</p>
+                        <p>حاصل على ماجستير في الرياضيات التطبيقية من جامعة عين شمس</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>محتويات المادة</h2>
+                <div class="units-grid">
+                    <div class="unit-card" id="unit-1">
+                        <h3>الوحدة الأولى: الجبر والمعادلات</h3>
+                      
+                        <div class="unit-actions">
+                            <a href="#" class="subscribe-button unit unit-subscribe" data-unit="الوحدة الأولى: الجبر والمعادلات" data-price="200" data-unit-id="1">
+                                <i class="fas fa-play-circle"></i> ابدأ التعلم
+                            </a>
+                            <div class="price-tag">200 جنيه</div>
+                        </div>
+                    </div>
+                    <div class="unit-card" id="unit-2">
+                        <h3>الوحدة الثانية: الهندسة التحليلية</h3>
+                       
+                        <div class="unit-actions">
+                            <a href="#" class="subscribe-button unit unit-subscribe" data-unit="الوحدة الثانية: الهندسة التحليلية" data-price="220" data-unit-id="2">
+                                <i class="fas fa-play-circle"></i> ابدأ التعلم
+                            </a>
+                            <div class="price-tag">220 جنيه</div>
+                        </div>
+                    </div>
+                    <div class="unit-card" id="unit-3">
+                        <h3>الوحدة الثالثة: حساب المثلثات</h3>
+                      
+                        <div class="unit-actions">
+                            <a href="#" class="subscribe-button unit unit-subscribe" data-unit="الوحدة الثالثة: حساب المثلثات" data-price="240" data-unit-id="3">
+                                <i class="fas fa-play-circle"></i> ابدأ التعلم
+                            </a>
+                            <div class="price-tag">240 جنيه</div>
+                        </div>
+                    </div>
+                    <div class="unit-card" id="unit-4">
+                        <h3>الوحدة الرابعة: التفاضل والتكامل</h3>
+                     
+                        <div class="unit-actions">
+                            <a href="#" class="subscribe-button unit unit-subscribe" data-unit="الوحدة الرابعة: التفاضل والتكامل" data-price="260" data-unit-id="4">
+                                <i class="fas fa-play-circle"></i> ابدأ التعلم
+                            </a>
+                            <div class="price-tag">260 جنيه</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم الاشتراك الشامل -->
+                <div class="unit-card" style="border-left: 4px solid #4CAF50; margin-top: 2rem;">
+                    <h3 style="color: #4CAF50;">الاشتراك الشامل في المادة</h3>
+                    <p style="margin-bottom: 1.5rem;">احصل على جميع وحدات الرياضيات للصف الأول الثانوي مع خصم خاص للاشتراك الشامل</p>
+                    <div class="unit-actions">
+                        <a href="#" class="subscribe-button all" id="subscribe-all">
+                            <i class="fas fa-crown"></i> اشترك في الكورس كامل
+                        </a>
+                        <div class="price-tag" style="background: linear-gradient(135deg, #4CAF50, #66BB6A);">800 جنيه</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الاختبارات -->
+            <div class="exams-section">
+                <h2>الاختبارات التفاعلية</h2>
+                
+                <div class="exams-grid">
+                    <div class="exam-card">
+                        <h3>اختبار الجبر والمعادلات</h3>
+                        <div class="exam-info">
+                            <span><i class="fas fa-clock"></i> 30 دقيقة</span>
+                            <span><i class="fas fa-question-circle"></i> 20 سؤال</span>
+                        </div>
+                        <div class="exam-actions">
+                            <a href="#" class="exam-button locked" id="exam-1">
+                                <i class="fas fa-lock"></i> الاختبار مقفل
+                            </a>
+                            <div class="locked-info">
+                                <i class="fas fa-info-circle"></i> اشترك في الوحدة الأولى لفتح الاختبار
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>اختبار الهندسة التحليلية</h3>
+                        <div class="exam-info">
+                            <span><i class="fas fa-clock"></i> 35 دقيقة</span>
+                            <span><i class="fas fa-question-circle"></i> 18 سؤال</span>
+                        </div>
+                        <div class="exam-actions">
+                            <a href="#" class="exam-button locked" id="exam-2">
+                                <i class="fas fa-lock"></i> الاختبار مقفل
+                            </a>
+                            <div class="locked-info">
+                                <i class="fas fa-info-circle"></i> اشترك في الوحدة الثانية لفتح الاختبار
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>اختبار حساب المثلثات</h3>
+                        <div class="exam-info">
+                            <span><i class="fas fa-clock"></i> 25 دقيقة</span>
+                            <span><i class="fas fa-question-circle"></i> 15 سؤال</span>
+                        </div>
+                        <div class="exam-actions">
+                            <a href="#" class="exam-button locked" id="exam-3">
+                                <i class="fas fa-lock"></i> الاختبار مقفل
+                            </a>
+                            <div class="locked-info">
+                                <i class="fas fa-info-circle"></i> اشترك في الوحدة الثالثة لفتح الاختبار
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-card">
+                        <h3>اختبار التفاضل والتكامل</h3>
+                        <div class="exam-info">
+                            <span><i class="fas fa-clock"></i> 40 دقيقة</span>
+                            <span><i class="fas fa-question-circle"></i> 22 سؤال</span>
+                        </div>
+                        <div class="exam-actions">
+                            <a href="#" class="exam-button locked" id="exam-4">
+                                <i class="fas fa-lock"></i> الاختبار مقفل
+                            </a>
+                            <div class="locked-info">
+                                <i class="fas fa-info-circle"></i> اشترك في الوحدة الرابعة لفتح الاختبار
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resources-section">
+                <h2>الموارد التعليمية</h2>
+                <div class="resources-list">
+                    <div class="resource-item">
+                        <i class="fas fa-calculator"></i>
+                        <h3>مسائل محلولة</h3>
+                        <p>مجموعة شاملة من المسائل مع الحلول التفصيلية</p>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>رسوم بيانية تفاعلية</h3>
+                        <p>رسوم بيانية متحركة لشرح المفاهيم الرياضية</p>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>نماذج امتحانات</h3>
+                        <p>نماذج امتحانات سابقة مع تصحيح آلي</p>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-video"></i>
+                        <h3>فيديوهات شرح</h3>
+                        <p>سلسلة فيديوهات لشرح الدروس بشكل مبسط</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal للاشتراك -->
+    <div class="modal" id="subscription-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h2 id="modal-title">الاشتراك في الوحدة</h2>
+            <p id="modal-description">احصل على وصول كامل للدروس والموارد التعليمية</p>
+            <div class="price-large" id="modal-price">0 جنيه</div>
+            <p>يشمل الاشتراك:</p>
+            <ul style="text-align: right; margin-bottom: 1.5rem;">
+                <li><i class="fas fa-check" style="color: #4CAF50;"></i> جميع دروس الوحدة</li>
+                <li><i class="fas fa-check" style="color: #4CAF50;"></i> التمارين والتطبيقات</li>
+                <li><i class="fas fa-check" style="color: #4CAF50;"></i> الاختبار التفاعلي</li>
+                <li><i class="fas fa-check" style="color: #4CAF50;"></i> الدعم الفني</li>
+                <li><i class="fas fa-check" style="color: #4CAF50;"></i> الوصول لمدة 3 أشهر</li>
+            </ul>
+            <a href="#" class="subscribe-large" id="modal-pay-button">
+                <i class="fas fa-credit-card"></i> ادفع الآن
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <a href="https://www.facebook.com/share/1FFd8KhfAm/" class="social-icon facebook" title="فيسبوك">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.tiktok.com/@kareem_mohamed2861998?_t=ZS-90kHh5QbSIZ&_r=1" class="social-icon tiktok" title="فيسبوك">
+                    <i class="fab fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@mr_kareem_elkady?si=MCWU9qt_bxtC7dfz" class="social-icon youtube" title="يوتيوب">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    
+                    
+                <a href="https://wa.me/+201017138749" class="social-icon whatsapp" title="واتساب">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="tel:+201017138749" class="social-icon phone" title="اتصال">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // حالة الاشتراكات
+        let subscriptions = {
+            unit1: false,
+            unit2: false,
+            unit3: false,
+            unit4: false,
+            all: false
+        };
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Modal للاشتراك
+        const modal = document.getElementById('subscription-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalPrice = document.getElementById('modal-price');
+        const modalPayButton = document.getElementById('modal-pay-button');
+
+        // الاشتراك في وحدات فردية
+        document.querySelectorAll('.unit-subscribe').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const unitName = this.getAttribute('data-unit');
+                const unitPrice = this.getAttribute('data-price');
+                const unitId = this.getAttribute('data-unit-id');
+                
+                modalTitle.textContent = `الاشتراك في ${unitName}`;
+                modalDescription.textContent = `احصل على وصول كامل لجميع دروس ${unitName}`;
+                modalPrice.textContent = `${unitPrice} جنيه`;
+                modalPayButton.innerHTML = `<i class="fas fa-credit-card"></i> ادفع ${unitPrice} جنيه`;
+                modalPayButton.setAttribute('data-unit-id', unitId);
+                
+                modal.style.display = 'flex';
+            });
+        });
+
+        // الاشتراك الشامل
+        document.getElementById('subscribe-all').addEventListener('click', function(e) {
+            e.preventDefault();
+            modalTitle.textContent = 'الاشتراك الشامل في الرياضيات - الصف الأول الثانوي';
+            modalDescription.textContent = 'احصل على وصول كامل لجميع وحدات الرياضيات مع خصم خاص';
+            modalPrice.textContent = '800 جنيه';
+            modalPayButton.innerHTML = '<i class="fas fa-credit-card"></i> ادفع 800 جنيه';
+            modalPayButton.setAttribute('data-unit-id', 'all');
+            
+            modal.style.display = 'flex';
+        });
+
+        // معالجة الدفع
+        modalPayButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const unitId = this.getAttribute('data-unit-id');
+            
+            if (unitId === 'all') {
+                // اشتراك شامل
+                subscriptions.unit1 = true;
+                subscriptions.unit2 = true;
+                subscriptions.unit3 = true;
+                subscriptions.unit4 = true;
+                subscriptions.all = true;
+                
+                // تحديث جميع أزرار الوحدات
+                document.querySelectorAll('.unit-subscribe').forEach(button => {
+                    button.innerHTML = '<i class="fas fa-play-circle"></i> ابدأ التعلم';
+                    button.style.background = 'linear-gradient(135deg, #4CAF50, #66BB6A)';
+                });
+                
+                // فتح جميع الاختبارات
+                for (let i = 1; i <= 4; i++) {
+                    const examButton = document.getElementById(`exam-${i}`);
+                    examButton.classList.remove('locked');
+                    examButton.innerHTML = '<i class="fas fa-play-circle"></i> ابدأ الاختبار';
+                    
+                    // إزالة رسالة القفل
+                    const lockedInfo = examButton.parentElement.querySelector('.locked-info');
+                    if (lockedInfo) {
+                        lockedInfo.remove();
+                    }
+                }
+                
+                alert('تم الاشتراك الشامل بنجاح! يمكنك الآن الوصول لجميع الوحدات والاختبارات.');
+            } else {
+                // اشتراك في وحدة فردية
+                subscriptions[`unit${unitId}`] = true;
+                
+                // تحديث زر الوحدة
+                const unitButton = document.querySelector(`[data-unit-id="${unitId}"]`);
+                unitButton.innerHTML = '<i class="fas fa-play-circle"></i> ابدأ التعلم';
+                unitButton.style.background = 'linear-gradient(135deg, #4CAF50, #66BB6A)';
+                
+                // فتح الاختبار المرتبط
+                const examButton = document.getElementById(`exam-${unitId}`);
+                examButton.classList.remove('locked');
+                examButton.innerHTML = '<i class="fas fa-play-circle"></i> ابدأ الاختبار';
+                
+                // إزالة رسالة القفل
+                const lockedInfo = examButton.parentElement.querySelector('.locked-info');
+                if (lockedInfo) {
+                    lockedInfo.remove();
+                }
+                
+                alert(`تم الاشتراك في ${unitButton.getAttribute('data-unit')} بنجاح!`);
+            }
+            
+            modal.style.display = 'none';
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // معالجة بدء الاختبار
+        document.querySelectorAll('.exam-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.classList.contains('locked')) {
+                    e.preventDefault();
+                    const examId = this.id.split('-')[1];
+                    const unitName = document.querySelector(`#unit-${examId} h3`).textContent;
+                    alert(`يجب الاشتراك في ${unitName} أولاً لفتح هذا الاختبار.`);
+                } else {
+                    // هنا يمكن توجيه المستخدم إلى صفحة الاختبار
+                    alert('سيتم توجيهك إلى صفحة الاختبار الآن...');
+                    // window.location.href = `exam-${this.id.split('-')[1]}.html`;
+                }
+            });
+        });
+
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.unit-card, .resource-item, .exam-card');
+            
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+
+            window.addEventListener('scroll', function() {
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+
+        // نظام وضع الظلام - نفس النظام المستخدم في صفحة الصف
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = darkModeToggle.querySelector('i');
+        
+        // التحقق من الإعدادات المحفوظة
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+        }
+        
+        darkModeToggle.addEventListener('click', function() {
+            if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+            }
+        });
+    </script>
+</body>
+</html>

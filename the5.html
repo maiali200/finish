@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الصف الثاني الثانوي - مركز Top التعليمي">
+    <title>الصف الثاني الثانوي - مركز Top التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #F45C52; /* اللون الأحمر المرجاني الجديد */
+            --primary-light: #FF7D75;
+            --primary-dark: #D43C32;
+            --accent-color: #FFD166; /* اللون الأصفر الذهبي */
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --bg-color: #f9f9f9;
+            --card-bg: white;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary-color: #F45C52;
+            --primary-light: #FF7D75;
+            --primary-dark: #D43C32;
+            --accent-color: #FFD166;
+            --secondary-color: #2d3748;
+            --text-color: #e2e8f0;
+            --light-text: #f7fafc;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+            vertical-align: middle;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: var(--secondary-color);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+        }
+
+        /* Hero Section */
+        .class-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--light-text);
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .class-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            opacity: 0.2;
+        }
+
+        .class-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .class-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .class-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .subject-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem auto;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .subject-icon {
+            transform: scale(1.1);
+        }
+
+        .subject-info {
+            padding: 1.5rem;
+        }
+
+        .subject-info h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+        }
+
+        .subject-info p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .subject-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .subject-button:hover {
+            background-color: #FFC145;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .subject-button i {
+            margin-right: 0.5rem;
+        }
+
+        /* ألوان مختلفة لكل مادة */
+        .subject-card:nth-child(1) {
+            border-top: 5px solid #4CAF50;
+        }
+        .subject-card:nth-child(1) .subject-icon {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+
+        .subject-card:nth-child(2) {
+            border-top: 5px solid #2196F3;
+        }
+        .subject-card:nth-child(2) .subject-icon {
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+        }
+
+        .subject-card:nth-child(3) {
+            border-top: 5px solid #FF9800;
+        }
+        .subject-card:nth-child(3) .subject-icon {
+            background: linear-gradient(135deg, #FF9800, #FFB74D);
+        }
+
+        .subject-card:nth-child(4) {
+            border-top: 5px solid #9C27B0;
+        }
+        .subject-card:nth-child(4) .subject-icon {
+            background: linear-gradient(135deg, #9C27B0, #AB47BC);
+        }
+
+        .subject-card:nth-child(5) {
+            border-top: 5px solid #F44336;
+        }
+        .subject-card:nth-child(5) .subject-icon {
+            background: linear-gradient(135deg, #F44336, #EF5350);
+        }
+
+        .subject-card:nth-child(6) {
+            border-top: 5px solid #607D8B;
+        }
+        .subject-card:nth-child(6) .subject-icon {
+            background: linear-gradient(135deg, #607D8B, #78909C);
+        }
+
+        /* Study Plan Section */
+        .study-plan {
+            padding: 4rem 0;
+            background-color: var(--secondary-color);
+        }
+
+        .plan-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .plan-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+
+        .plan-tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .plan-content {
+            display: none;
+        }
+
+        .plan-content.active {
+            display: block;
+        }
+
+        .plan-list {
+            list-style: none;
+        }
+
+        .plan-list li {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .plan-list li:hover {
+            background-color: rgba(244, 92, 82, 0.05);
+        }
+
+        .plan-list li i {
+            color: var(--primary-color);
+            margin-left: 1rem;
+        }
+
+        /* Resources Section */
+        .resources {
+            padding: 4rem 0;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-icon {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            background-color: rgba(244, 92, 82, 0.1);
+        }
+
+        .resource-info {
+            padding: 1.5rem;
+        }
+
+        .resource-info h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .resource-info p {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+
+        .resource-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .resource-button:hover {
+            background-color: #FFC145;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 99;
+            cursor: pointer;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .footer-column p, .footer-column ul li {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-column ul li a i {
+            margin-left: 0.5rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+            transform: translateX(-5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            color: #ccc;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+
+            .class-hero h1 {
+                font-size: 2rem;
+            }
+
+            .class-hero p {
+                font-size: 1rem;
+            }
+
+            .subjects-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                left: 1rem;
+                top: 1.2rem;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.7rem 0;
+            }
+
+            .plan-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .dark-mode-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="4t.png" alt="شعار مركز TOP التعليمي">
+                    منصة<span>TOP</span> التعليمية
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">العودة للرئيسية</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Class Hero Section -->
+    <section class="class-hero">
+        <div class="container">
+            <div class="class-hero-content">
+                <h1>الصف الثاني الثانوي</h1>
+                <p>نقدم لك أفضل المناهج والمواد التعليمية للصف الثاني الثانوي مع نخبة من أفضل المدرسين</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects">
+        <div class="container">
+            <h2 class="section-title">المواد الدراسية</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>الرياضيات</h3>
+                        <p>شرح كامل لمنهج الرياضيات (الجبر - التفاضل والتكامل - الهندسة التحليلية)</p>
+                        <a href="Math2.html" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>الكيمياء</h3>
+                        <p>تجارب كيميائية تفاعلية وشرح مبسط للمفاهيم العلمية المتقدمة</p>
+                        <a href="#" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>الفيزياء</h3>
+                        <p>شرح النظريات الفيزيائية المتقدمة وتطبيقاتها في الحياة اليومية</p>
+                        <a href="#" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>التاريخ</h3>
+                        <p>دراسة الأحداث التاريخية والتأثيرات على المجتمع المعاصر</p>
+                        <a href="history2.html" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>اللغة العربية</h3>
+                        <p>قواعد اللغة العربية وآدابها مع نصوص أدبية متنوعة بمستوى متقدم</p>
+                        <a href="#" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-info">
+                        <h3>اللغة الإنجليزية</h3>
+                        <p>تعلم اللغة الإنجليزية بطرق تفاعلية حديثة بمستوى متقدم</p>
+                        <a href="englesh2.html" class="subject-button"><i class="fas fa-arrow-left"></i> ابدأ التعلم</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources">
+        <div class="container">
+            <h2 class="section-title">الموارد التعليمية</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>الملخصات</h3>
+                        <p>ملخصات شاملة لكل المواد الدراسية للصف الثاني الثانوي</p>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>نماذج الامتحانات</h3>
+                        <p>نماذج امتحانات سابقة مع الحلول للصف الثاني الثانوي</p>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>فيديوهات تعليمية</h3>
+                        <p>مكتبة فيديوهات شاملة لجميع دروس الصف الثاني الثانوي</p>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>بنك الأسئلة</h3>
+                        <p>أسئلة متنوعة مع إجابات نموذجية للصف الثاني الثانوي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Mode Toggle Button -->
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+   
+
+    <script>
+        // Dark Mode Functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        
+        // Check for saved dark mode preference
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Apply dark mode if previously enabled
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Update icon and save preference
+            if (body.classList.contains('dark-mode')) {
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('darkMode', 'false');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Study Plan Tabs
+        document.querySelectorAll('.plan-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.plan-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all plan content
+                document.querySelectorAll('.plan-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show the corresponding plan content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation on scroll
+            window.addEventListener('scroll', function() {
+                const elements = document.querySelectorAll('.subject-card, .resource-card');
+                
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    
+                    // If element is in viewport
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            // Initialize elements with opacity 0 for animation
+            document.querySelectorAll('.subject-card, .resource-card').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>

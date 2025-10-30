@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصف الأول الإعدادي - منصة Top التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4CAF50;
+            --primary-light: #66BB6A;
+            --primary-dark: #388E3C;
+            --accent-color: #FFD54F;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            
+            /* متغيرات وضع النهار */
+            --body-bg: #f9f9f9;
+            --card-bg: white;
+            --border-color: #ddd;
+        }
+
+        /* متغيرات وضع الظلام */
+        [data-theme="dark"] {
+            --body-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --secondary-color: #2d2d2d;
+            --border-color: #444;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .back-button {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateX(-5px);
+        }
+
+        /* Class Header */
+        .class-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .class-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .class-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .class-header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .class-header p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            padding: 0 1rem;
+        }
+
+        .class-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            opacity: 0.9;
+        }
+
+        /* Subjects Section */
+        .subjects-section {
+            padding: 4rem 0;
+            background: var(--body-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+            position: relative;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+            gap: 2rem;
+        }
+
+        .subject-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .subject-icon {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .subject-content {
+            padding: 1.5rem;
+        }
+
+        .chapters-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .chapters-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .chapters-list li:last-child {
+            border-bottom: none;
+        }
+
+        .chapters-list li i {
+            color: var(--primary-color);
+            margin-left: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .subject-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 0.8rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .subject-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Materials Section */
+        .materials-section {
+            padding: 4rem 0;
+            background: var(--secondary-color);
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 2rem;
+        }
+
+        .material-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .material-icon {
+            width: clamp(60px, 15vw, 70px);
+            height: clamp(60px, 15vw, 70px);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+        }
+
+        .material-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+        }
+
+        .material-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: clamp(0.85rem, 2.5vw, 0.9rem);
+        }
+
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: #f1f1f1;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: clamp(45px, 10vw, 55px);
+            height: clamp(45px, 10vw, 55px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle i {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            color: var(--text-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .class-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .logo span {
+                font-size: 1.6rem;
+            }
+            
+            .class-header {
+                padding: 2.5rem 0;
+            }
+            
+            .class-header h1 {
+                font-size: 2rem;
+            }
+            
+            .class-header p {
+                font-size: 1.1rem;
+                padding: 0 1rem;
+            }
+            
+            .class-stats {
+                gap: 1.5rem;
+            }
+            
+            .stat-item {
+                min-width: 100px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .materials-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 2rem;
+            }
+            
+            .subject-card, .material-card {
+                margin: 0 auto;
+                max-width: 400px;
+            }
+            
+            .theme-toggle {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .class-header {
+                padding: 2rem 0;
+            }
+            
+            .class-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .class-header p {
+                font-size: 1rem;
+            }
+            
+            .class-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .stat-item {
+                min-width: auto;
+            }
+            
+            .subjects-section, .materials-section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .subject-header, .subject-content {
+                padding: 1.2rem;
+            }
+            
+            .material-card {
+                padding: 1.5rem;
+            }
+            
+            .subject-btn, .download-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .theme-toggle {
+                bottom: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .theme-toggle i {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-card, .material-card {
+                margin: 0 5px;
+            }
+            
+            .class-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .logo span {
+                font-size: 1.4rem;
+            }
+            
+            .subject-btn, .download-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .material-card {
+                padding: 1.2rem;
+            }
+        }
+
+        /* تحسينات للشاشات الصغيرة جداً */
+        @media (max-width: 320px) {
+            .container {
+                width: 98%;
+                padding: 0 5px;
+            }
+            
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .logo span {
+                font-size: 1.3rem;
+            }
+            
+            .back-button {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .class-header {
+                padding: 1.5rem 0;
+            }
+            
+            .class-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .class-header p {
+                font-size: 0.9rem;
+            }
+            
+            .subject-header, .subject-content {
+                padding: 1rem;
+            }
+            
+            .material-card {
+                padding: 1rem;
+            }
+            
+            .subject-btn, .download-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .theme-toggle {
+                bottom: 10px;
+                left: 10px;
+                width: 40px;
+                height: 40px;
+            }
+            
+            .theme-toggle i {
+                font-size: 1rem;
+            }
+        }
+
+        /* تحسينات للشاشات الكبيرة جداً */
+        @media (min-width: 1600px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+            
+            .materials-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="1.png" alt="شعار منصة TOP التعليمي" onerror="this.style.display='none'">
+                    منصة<span>TOP</span> التعليمية
+                </div>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="class-header">
+        <div class="container">
+            <div class="class-header-content">
+                <h1 class="fade-in">الصف الأول الإعدادي</h1>
+                <p class="fade-in">منهج متكامل يشمل جميع المواد الدراسية مع أفضل المدرسين المتخصصين لتأسيس طلابك بأفضل الطرق التعليمية</p>
+               
+            </div>
+        </div>
+    </section>
+
+    <section class="subjects-section">
+        <div class="container">
+            <h2 class="section-title fade-in">المواد الدراسية</h2>
+            <div class="subjects-grid">
+                <!-- مادة الرياضيات -->
+                <div class="subject-card fade-in">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>الرياضيات</h3>
+                    </div>
+                    <div class="subject-content">
+                     
+                        <a href="math1e.html" class="subject-btn">بدء الدراسة</a>
+                    </div>
+                </div>
+
+                <!-- مادة الدراسات -->
+                <div class="subject-card fade-in">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-globe-africa"></i>
+                        </div>
+                        <h3>الدراسات الاجتماعية</h3>
+                    </div>
+                    <div class="subject-content">
+                    
+                        <a href="Geography1e.html" class="subject-btn">بدء الدراسة</a>
+                    </div>
+                </div>
+
+                <!-- مادة اللغة الإنجليزية -->
+                <div class="subject-card fade-in">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>اللغة الإنجليزية</h3>
+                    </div>
+                    <div class="subject-content">
+                    
+                        <a href="zihzahy1e.html" class="subject-btn">بدء الدراسة</a>
+                    </div>
+                </div>
+
+                <!-- مادة التاريخ -->
+                <div class="subject-card fade-in">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>التاريخ</h3>
+                    </div>
+                    <div class="subject-content">
+                       
+                        <a href="hetory1e.html" class="subject-btn">بدء الدراسة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="materials-section">
+        <div class="container">
+            <h2 class="section-title fade-in">المواد التعليمية</h2>
+            <div class="materials-grid">
+                <div class="material-card fade-in">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>ملخصات شاملة</h3>
+                    <p>ملخص شامل لجميع المواد مع أمثلة محلولة وتمارين تفاعلية تساعد على الفهم والاستيعاب</p>
+                  
+                </div>
+                
+                <div class="material-card fade-in">
+                    <div class="material-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>فيديوهات الشرح</h3>
+                    <p>مجموعة فيديوهات شرح لجميع الدروس والمواضيع مع أمثلة تطبيقية وتوضيحية</p>
+                   
+                </div>
+                
+                <div class="material-card fade-in">
+                    <div class="material-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>نماذج امتحانات</h3>
+                    <p>نماذج امتحانات سابقة مع الحلول التفصيلية تساعد على التحضير الجيد للاختبارات</p>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- زر تبديل وضع الظلام -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <script>
+        // Dark Mode Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            // التحقق من الإعدادات المحفوظة
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+            
+            // تبديل وضع الظلام
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                
+                if (currentTheme === 'dark') {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    themeIcon.className = 'fas fa-moon';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeIcon.className = 'fas fa-sun';
+                }
+            });
+            
+            // Progress Bar
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('progressBar').style.width = scrolled + '%';
+            });
+
+            // Add animation to elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and titles
+            document.querySelectorAll('.fade-in').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+
+            // Handle image error
+            const logoImg = document.querySelector('.logo img');
+            if (logoImg) {
+                logoImg.onerror = function() {
+                    this.style.display = 'none';
+                };
+            }
+        });
+    </script>
+</body>
+</html>

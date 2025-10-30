@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="عرض دروس الوحدة الأولى: القواعد الأساسية - اللغة الإنجليزية - الصف الثالث الثانوي - منصة Top التعليمي">
+    <title>عرض الدروس - الوحدة الأولى - منصة Top التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #A0B5C1;
+            --primary-light: #C5D5E0;
+            --primary-dark: #7A95A3;
+            --accent-color: #FFD166;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --bg-color: #f9f9f9;
+            --card-bg: white;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary-color: #2d3748;
+            --primary-light: #4a5568;
+            --primary-dark: #1a202c;
+            --accent-color: #ecc94b;
+            --secondary-color: #2d3748;
+            --text-color: #e2e8f0;
+            --light-text: #f7fafc;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 99;
+            cursor: pointer;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* صفحة عرض الدروس */
+        .lesson-view-page {
+            padding: 2rem 0;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+        }
+
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .lesson-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-player-section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .video-info {
+            padding: 1rem 0;
+        }
+
+        .video-info h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        .video-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .video-button {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .video-button:hover {
+            background: linear-gradient(135deg, #1976D2, #2196F3);
+            transform: translateY(-3px);
+        }
+
+        .video-button.secondary {
+            background: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .video-button.secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .video-button.completed {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+
+        .video-button.completed:hover {
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+        }
+
+        /* القائمة الجانبية للدروس */
+        .lessons-sidebar {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .lessons-sidebar h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .lessons-list {
+            list-style: none;
+        }
+
+        .lessons-list li {
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background-color: var(--secondary-color);
+        }
+
+        .lessons-list li:hover {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .lessons-list li.active {
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+            color: white;
+        }
+
+        .lessons-list li i {
+            font-size: 1.2rem;
+        }
+
+        .lesson-duration {
+            margin-right: auto;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* قسم الموارد */
+        .resources-section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .resources-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-item {
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .resource-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .resource-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .resource-button:hover {
+            background-color: #FFC145;
+            transform: translateY(-3px);
+        }
+
+        /* Footer جديد مع أيقونات التواصل فقط */
+        .social-footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .social-footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .social-footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+        
+        .social-footer p {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            color: #e0e0e0;
+        }
+        
+        .social-icons-footer {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        .social-icons-footer a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons-footer a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright-footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                left: 1rem;
+                top: 1rem;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            .lesson-content {
+                grid-template-columns: 1fr;
+            }
+
+            .lessons-sidebar {
+                position: static;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-actions {
+                flex-direction: column;
+            }
+
+            .video-button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .social-icons-footer {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .social-icons-footer a {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .dark-mode-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="t5.png" alt="شعار منصة TOP التعليمي">
+                    منصة<span>TOP</span> التعليمية
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">العودة للرئيسية</a></li>
+                        <li><a href="the6.html">الصف الثالث الثانوي</a></li>
+                        <li><a href="englesh.html">اللغة الإنجليزية</a></li>
+                        <li><a href="unit1.html">الوحدة الأولى</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- صفحة عرض الدروس -->
+    <section class="lesson-view-page">
+        <div class="container">
+            <div class="lesson-header">
+                <h1>الأزمنة الأساسية - المضارع البسيط</h1>
+                <p>تعلم استخدام المضارع البسيط في الجمل الإنجليزية بطريقة تفاعلية</p>
+            </div>
+
+            <div class="lesson-content">
+                <div class="video-player-section">
+                    <div class="video-container" id="videoContainer">
+                        <!-- سيتم تحميل الفيديو هنا ديناميكيًا -->
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <i class="fas fa-play-circle"></i>
+                            <p>انقر لتشغيل الفيديو</p>
+                        </div>
+                    </div>
+                    
+                    <div class="video-info">
+                        <h2 id="videoTitle">الأزمنة الأساسية - المضارع البسيط</h2>
+                        <div class="video-meta">
+                            <span><i class="far fa-clock"></i> 25 دقيقة</span>
+                            <span><i class="far fa-calendar-alt"></i> 15 مارس 2023</span>
+                            <span><i class="fas fa-eye"></i> 1,245 مشاهدة</span>
+                        </div>
+                        <p class="video-description" id="videoDescription">
+                            في هذا الدرس، ستتعلم كيفية استخدام المضارع البسيط في اللغة الإنجليزية. سنغطي تكوين الجمل الإيجابية والمنفية والأسئلة في المضارع البسيط، مع أمثلة عملية وتطبيقات تساعدك على فهم واستخدام هذا الزمن بشكل صحيح.
+                        </p>
+                        <div class="video-actions">
+                           
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lessons-sidebar">
+                    <h3>دروس الوحدة</h3>
+                    <ul class="lessons-list" id="lessonsList">
+                        <!-- سيتم تحميل قائمة الدروس هنا ديناميكيًا -->
+                    </ul>
+                </div>
+            </div>
+
+          
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Mode Toggle Button -->
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Footer جديد مع أيقونات التواصل فقط -->
+    <footer class="social-footer">
+        <div class="container">
+            <div class="social-footer-content">
+                
+                <div class="social-icons-footer">
+                    <a href="https://www.facebook.com/share/1JSicbtV5H/" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mohamedelzehzahy?igsh=aWpzbWt5ejJtNHB0" aria-label="إنستجرام"><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@mr.mohamedelzehzahy?si=vpgdFVJA0yct2xgx" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/+20 109 660 5607" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+               
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الدروس
+        const lessons = [
+            {
+                id: 1,
+                title: "الأزمنة الأساسية - المضارع البسيط",
+                description: "في هذا الدرس، ستتعلم كيفية استخدام المضارع البسيط في اللغة الإنجليزية. سنغطي تكوين الجمل الإيجابية والمنفية والأسئلة في المضارع البسيط، مع أمثلة عملية وتطبيقات تساعدك على فهم واستخدام هذا الزمن بشكل صحيح.",
+                duration: "25 دقيقة",
+                date: "15 مارس 2023",
+                views: "1,245",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 2,
+                title: "الأزمنة الأساسية - المضارع المستمر",
+                description: "تعلم كيفية استخدام المضارع المستمر في اللغة الإنجليزية للتحدث عن الأحداث الجارية والمستقبلية.",
+                duration: "30 دقيقة",
+                date: "18 مارس 2023",
+                views: "987",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 3,
+                title: "الماضي البسيط والماضي المستمر",
+                description: "الفرق بين الماضي البسيط والماضي المستمر واستخداماتهما في الجمل الإنجليزية.",
+                duration: "35 دقيقة",
+                date: "22 مارس 2023",
+                views: "1,532",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 4,
+                title: "المستقبل البسيط والمستقبل المستمر",
+                description: "تعلم كيفية التحدث عن المستقبل باستخدام المستقبل البسيط والمستقبل المستمر.",
+                duration: "28 دقيقة",
+                date: "25 مارس 2023",
+                views: "876",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            },
+            {
+                id: 5,
+                title: "زمن المضارع التام",
+                description: "فهم واستخدام المضارع التام في اللغة الإنجليزية للتحدث عن التجارب والنتائج.",
+                duration: "32 دقيقة",
+                date: "28 مارس 2023",
+                views: "1,104",
+                videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+            }
+        ];
+
+        // Dark Mode Functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        
+        // Check for saved dark mode preference
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Apply dark mode if previously enabled
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Update icon and save preference
+            if (body.classList.contains('dark-mode')) {
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('darkMode', 'false');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Load lessons list
+        function loadLessonsList() {
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+            
+            lessons.forEach(lesson => {
+                const li = document.createElement('li');
+                li.setAttribute('data-id', lesson.id);
+                
+                // التحقق مما إذا كان الدرس هو الأول
+                if (lesson.id === 1) {
+                    li.classList.add('active');
+                }
+                
+                li.innerHTML = `
+                    <i class="fas fa-play-circle"></i>
+                    <span>${lesson.title}</span>
+                    <span class="lesson-duration">${lesson.duration}</span>
+                `;
+                
+                li.addEventListener('click', function() {
+                    const lessonId = parseInt(this.getAttribute('data-id'));
+                    loadLesson(lessonId);
+                    
+                    // تحديث القائمة الجانبية
+                    document.querySelectorAll('.lessons-list li').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+                
+                lessonsList.appendChild(li);
+            });
+        }
+
+        // Load lesson by ID
+        function loadLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+            
+            const videoContainer = document.getElementById('videoContainer');
+            const videoTitle = document.getElementById('videoTitle');
+            const videoDescription = document.getElementById('videoDescription');
+            
+            // Update lesson info
+            videoTitle.textContent = lesson.title;
+            videoDescription.textContent = lesson.description;
+            
+            // Update lesson meta
+            document.querySelector('.video-meta span:nth-child(1)').innerHTML = `<i class="far fa-clock"></i> ${lesson.duration}`;
+            document.querySelector('.video-meta span:nth-child(2)').innerHTML = `<i class="far fa-calendar-alt"></i> ${lesson.date}`;
+            document.querySelector('.video-meta span:nth-child(3)').innerHTML = `<i class="fas fa-eye"></i> ${lesson.views}`;
+            
+            // Load video player
+            videoContainer.innerHTML = `
+                <iframe src="${lesson.videoUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            `;
+        }
+
+        // Video placeholder click event
+        document.getElementById('videoPlaceholder').addEventListener('click', () => {
+            loadLesson(1); // Load first lesson by default
+        });
+
+        // Lesson action buttons
+        document.getElementById('completeLesson').addEventListener('click', function() {
+            this.classList.toggle('completed');
+            if (this.classList.contains('completed')) {
+                this.innerHTML = '<i class="fas fa-check"></i> مكتمل';
+                alert('تم إكمال الدرس بنجاح!');
+            } else {
+                this.innerHTML = '<i class="fas fa-check-circle"></i> إكمال الدرس';
+            }
+        });
+
+        document.getElementById('takeQuiz').addEventListener('click', function() {
+            alert('سيتم توجيهك إلى صفحة الاختبار القصير');
+        });
+
+        document.getElementById('downloadMaterials').addEventListener('click', function() {
+            alert('سيبدأ تحميل المواد التعليمية');
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLessonsList();
+            
+            // Load first lesson by default
+            setTimeout(() => {
+                loadLesson(1);
+            }, 500);
+            
+            // Animation on scroll
+            const elements = document.querySelectorAll('.resource-item');
+            
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+
+            window.addEventListener('scroll', function() {
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
